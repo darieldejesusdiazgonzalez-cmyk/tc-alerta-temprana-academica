@@ -1,0 +1,8 @@
+numpy
+pandas
+scikit-learn
+scikit-fuzzy
+scipy
+networkx
+matplotlib
+packaging
