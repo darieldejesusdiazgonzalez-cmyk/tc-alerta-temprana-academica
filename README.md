@@ -1,6 +1,6 @@
 # Sistema inteligente de apoyo a la decisión: alerta temprana de riesgo académico
 
-Autor: Dariel de Jesús Díaz González - Grupo 1401 (Universidad de las Ciencias Informáticas).
+Autor: Dariel de Jesús Díaz González - Grupo 1401 (Facultad de Tecnologías Libres, Universidad de las Ciencias Informáticas).
 Datos: UCI *Student Performance* (Cortez y Silva, 2008; DOI 10.24432/C5TG7T; CC BY 4.0). Si `data/student-por.csv` y `data/student-mat.csv` no existen, `src/data.py` descarga el zip de UCI automáticamente; también puedes colocar ahí los CSV manualmente.
 
 Arquitectura: **AG (selección de atributos) -> Pipeline ML (RF / SVM / LogReg) -> Sistema difuso Mamdani (recomendación)**.
