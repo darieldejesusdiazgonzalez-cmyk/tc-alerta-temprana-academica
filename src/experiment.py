@@ -1,6 +1,7 @@
 """Experimento completo y reproducible: M1 (ML) + M3 (AG) + M2 (difuso) con hold-out de prueba.
 Uso: python -m src.experiment --subject por [--with-grades] [--quick]"""
 import argparse, json, time
+from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.metrics import f1_score, recall_score, precision_score, accuracy_score, roc_auc_score, confusion_matrix
 from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
@@ -16,6 +17,7 @@ except Exception:                                    # sin scikit-fuzzy: impleme
     BACKEND = "numpy-equivalente"
     rec = lambda p, X, i: recommend_np(p, X["absences"].iloc[i], X["studytime"].iloc[i], X["failures"].iloc[i])
 
+Path("results").mkdir(exist_ok=True)
 ap = argparse.ArgumentParser(); ap.add_argument("--subject", default="por"); ap.add_argument("--with-grades", action="store_true")
 ap.add_argument("--quick", action="store_true"); ap.add_argument("--no-ga", action="store_true"); a = ap.parse_args()
 tag = f"{a.subject}_{'B' if a.with_grades else 'A'}"; R = {"tag": tag, "fuzzy_backend": BACKEND}

@@ -1,6 +1,7 @@
 """Evaluación robusta: validación cruzada externa repetida con umbral e (opcionalmente) AG seleccionados DENTRO de cada pliegue de entrenamiento.
 Uso: python -m src.robust --subject por [--with-grades] [--repeats 5] [--ga-repeats 2]"""
 import argparse, json, time
+from pathlib import Path
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score, recall_score, precision_score, accuracy_score, roc_auc_score
@@ -9,6 +10,7 @@ from .data import load_data
 from .models import make_models, make_pipeline, SEED
 from .ga import run_ga
 
+Path("results").mkdir(exist_ok=True)
 ap = argparse.ArgumentParser(); ap.add_argument("--subject", default="por"); ap.add_argument("--with-grades", action="store_true")
 ap.add_argument("--repeats", type=int, default=5); ap.add_argument("--ga-repeats", type=int, default=2); a = ap.parse_args()
 tag = f"{a.subject}_{'B' if a.with_grades else 'A'}"
